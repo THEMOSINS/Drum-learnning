@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Drum & Rhythm 7 Days - BY MOS</title>
+  <style>
+    :root {
+      --bg: #F4F7FA;
+      --surface: #FFFFFF;
+      --surface-alt: #EAF0F6;
+      --text: #1E293B;
+      --text-muted: #64748B;
+      --border: #CBD5E1;
+
+      --blue-soft: #DBEAFE;
+      --blue-main: #2563EB;
+      --green-soft: #DCFCE7;
+      --green-main: #16A34A;
+      --red-soft: #FEE2E2;
+      --red-main: #DC2626;
+      --amber-soft: #FEF3C7;
+      --amber-main: #D97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--surface);
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .title-area h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .title-area p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--blue-main);
+      background: var(--blue-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Lesson Selector Buttons (No Dropdown) */
+    .day-tabs {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .day-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 4px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .day-btn span {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .day-btn.active {
+      background: var(--blue-main);
+      color: #FFFFFF;
+      border-color: var(--blue-main);
+    }
+
+    .day-btn.active span {
+      color: #DBEAFE;
+    }
+
+    .day-btn.completed {
+      border-color: var(--green-main);
+      background: var(--green-soft);
+    }
+
+    .day-btn.completed.active {
+      background: var(--green-main);
+      color: #FFFFFF;
+    }
+
+    /* Info Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .lesson-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .lesson-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .lesson-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .lesson-tip {
+      margin: 0 0 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Controls Bar */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.95);
+    }
+
+    .bpm-display {
+      min-width: 78px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .toggle-btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .toggle-btn.on {
+      background: var(--blue-soft);
+      border-color: var(--blue-main);
+      color: var(--blue-main);
+    }
+
+    .play-btn {
+      padding: 10px 22px;
+      border-radius: 12px;
+      border: none;
+      background: var(--green-main);
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s;
+      touch-action: manipulation;
+    }
+
+    .play-btn.running {
+      background: var(--red-main);
+    }
+
+    .play-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Visual Beat Grid */
+    .visual-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .beat-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .beat-row.steps-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .beat-row.steps-8 {
+      grid-template-columns: repeat(8, 1fr);
+    }
+
+    .beat-cell {
+      background: var(--surface-alt);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 12px 4px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.08s ease, border-color 0.08s ease;
+    }
+
+    .beat-cell.active {
+      background: var(--blue-soft);
+      border-color: var(--blue-main);
+      transform: translateY(-2px);
+    }
+
+    .beat-cell.mute-bar {
+      opacity: 0.45;
+      border-style: dashed;
+      border-color: var(--amber-main);
+    }
+
+    .beat-label {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .dot-group {
+      display: flex;
+      gap: 4px;
+      min-height: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot.hihat { background: #F59E0B; }
+    .dot.snare { background: #2563EB; }
+    .dot.kick  { background: #16A34A; }
+
+    /* Live Judgement Banner */
+    .judgement-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      min-height: 60px;
+    }
+
+    .judge-main {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .judge-grade {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .judge-detail {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .stats-inline {
+      display: flex;
+      gap: 14px;
+      text-align: right;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Drum Pads */
+    .pads-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .drum-pad {
+      height: 130px;
+      border-radius: 18px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.06s ease, background 0.08s ease;
+    }
+
+    .drum-pad.pad-hihat { border-color: #F59E0B; background: #FFFBEB; }
+    .drum-pad.pad-snare { border-color: #2563EB; background: #EFF6FF; }
+    .drum-pad.pad-kick  { border-color: #16A34A; background: #F0FDF4; }
+
+    .drum-pad.inactive {
+      opacity: 0.38;
+      filter: grayscale(0.4);
+    }
+
+    .drum-pad.pressed {
+      transform: scale(0.95);
+      box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .pad-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .pad-key {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .pad-role {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer / Calibration */
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .offset-control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (max-width: 560px) {
+      .day-tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .drum-pad {
+        height: 112px;
+      }
+      .pad-key {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="title-area">
+        <h1>ฝึกตีกลอง &amp; จับจังหวะ 7 วันแรก</h1>
+        <p>วัดความแม่นยำระดับมิลลิวินาที (ms) ด้วย Web Audio API</p>
+      </div>
+      <div class="brand-tag">BY MOS</div>
+    </div>
+
+    <!-- 7-Day Selector -->
+    <div class="day-tabs" id="dayTabs"></div>
+
+    <!-- Active Lesson Card -->
+    <div class="card">
+      <div class="lesson-header">
+        <h2 class="lesson-title" id="lessonTitle">Day 1: จับชีพจรจังหวะ</h2>
+        <div class="lesson-badge" id="lessonStatus">เป้าหมาย ≥ 70%</div>
+      </div>
+      <p class="lesson-tip" id="lessonTip">คำแนะนำการฝึก</p>
+
+      <div class="controls-row">
+        <div class="control-group">
+          <button class="ctrl-btn" id="bpmMinus" aria-label="ลด BPM">−</button>
+          <div class="bpm-display"><span id="bpmValue">75</span> BPM</div>
+          <button class="ctrl-btn" id="bpmPlus" aria-label="เพิ่ม BPM">+</button>
+        </div>
+
+        <div class="control-group">
+          <button class="toggle-btn on" id="metroToggle">เสียงติ๊ก: เปิด</button>
+          <button class="toggle-btn" id="muteBarToggle">ปิดเสียงสลับห้อง: ปิด</button>
+        </div>
+
+        <button class="play-btn" id="playBtn">▶ เริ่มฝึก</button>
+      </div>
+    </div>
+
+    <!-- Visual Beat Grid -->
+    <div class="card visual-section">
+      <div class="beat-row steps-4" id="beatGrid"></div>
+
+      <!-- Live Judgement -->
+      <div class="judgement-box" id="judgementBox">
+        <div class="judge-main">
+          <div class="judge-grade" id="judgeGrade" style="color: var(--text-muted);">พร้อมฝึก</div>
+          <div class="judge-detail" id="judgeDetail">กด "เริ่มฝึก" แล้วเคาะตามจังหวะที่กำหนด</div>
+        </div>
+        <div class="stats-inline">
+          <div class="stat-item">
+            <div class="stat-value" id="statAccuracy">0%</div>
+            <div class="stat-label">ความแม่นยำ</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="statHits">0/0</div>
+            <div class="stat-label">โดน/ทั้งหมด</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="statAvgMs">--</div>
+            <div class="stat-label">เฉลี่ย ms</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Virtual Drum Pads -->
+    <div class="pads-grid">
+      <button class="drum-pad pad-hihat" data-pad="hihat" id="pad-hihat">
+        <div class="pad-name">HI-HAT</div>
+        <div class="pad-role">ซอยจังหวะ</div>
+        <div class="pad-key">ปุ่ม J</div>
+      </button>
+      <button class="drum-pad pad-snare" data-pad="snare" id="pad-snare">
+        <div class="pad-name">SNARE</div>
+        <div class="pad-role">ตบมือ (2, 4)</div>
+        <div class="pad-key">ปุ่ม F</div>
+      </button>
+      <button class="drum-pad pad-kick" data-pad="kick" id="pad-kick">
+        <div class="pad-name">KICK</div>
+        <div class="pad-role">กระเดื่อง (1, 3)</div>
+        <div class="pad-key">Spacebar</div>
+      </button>
+    </div>
+
+    <!-- Footer Calibration -->
+    <div class="card footer-row">
+      <div>บันทึกสถิติอัตโนมัติในเครื่อง (LocalStorage)</div>
+      <div class="offset-control">
+        <span>ชดเชยดีเลย์ลำโพง:</span>
+        <button class="ctrl-btn" style="width:28px;height:28px;font-size:0.9rem;" id="offsetMinus">−</button>
+        <strong id="offsetValue" style="min-width:54px;text-align:center;">0 ms</strong>
+        <button class="ctrl-btn" style="width:28px;height:28px;font-size:0.9rem;" id="offsetPlus">+</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. บทเรียน 7 วันแรก (Zero-to-Beat Curriculum)
+    // =========================================================
+    const LESSONS = [
+      {
+        day: 1,
+        short: "จับชีพจร",
+        title: "Day 1: จับชีพจรจังหวะ 1-2-3-4",
+        bpmDefault: 75,
+        subdivision: 1, // 4 steps/bar
+        targetAccuracy: 70,
+        activePads: ["hihat"],
+        muteBarDefault: false,
+        tip: "ฟังเสียงติ๊กแล้วกด HI-HAT (หรือปุ่ม J) ทุกจังหวะ 1, 2, 3, 4 ให้ตรงที่สุด",
+        pattern: {
+          hihat: [1, 1, 1, 1],
+          snare: [0, 0, 0, 0],
+          kick:  [0, 0, 0, 0]
+        }
+      },
+      {
+        day: 2,
+        short: "ตบ 2 และ 4",
+        title: "Day 2: ตบมือลงจังหวะ 2 และ 4 (Backbeat)",
+        bpmDefault: 80,
+        subdivision: 1,
+        targetAccuracy: 75,
+        activePads: ["snare"],
+        muteBarDefault: false,
+        tip: "ปล่อยจังหวะ 1 และ 3 ให้ว่าง แล้วกด SNARE (ปุ่ม F) เฉพาะช่องที่ 2 และ 4",
+        pattern: {
+          hihat: [0, 0, 0, 0],
+          snare: [0, 1, 0, 1],
+          kick:  [0, 0, 0, 0]
+        }
+      },
+      {
+        day: 3,
+        short: "ซอย 1 และ 2",
+        title: "Day 3: โน้ตเขบ็ต 1 ชั้น (1 & 2 & 3 & 4 &)",
+        bpmDefault: 72,
+        subdivision: 2, // 8 steps/bar
+        targetAccuracy: 70,
+        activePads: ["hihat"],
+        muteBarDefault: false,
+        tip: "ซอย HI-HAT ให้ครบ 8 ครั้งต่อห้องอย่างสม่ำเสมอ ไม่เร่งไม่ช้า",
+        pattern: {
+          hihat: [1, 1, 1, 1, 1, 1, 1, 1],
+          snare: [0, 0, 0, 0, 0, 0, 0, 0],
+          kick:  [0, 0, 0, 0, 0, 0, 0, 0]
+        }
+      },
+      {
+        day: 4,
+        short: "กระเดื่อง 1,3",
+        title: "Day 4: กระเดื่องลงจังหวะ 1 และ 3 (Kick Control)",
+        bpmDefault: 75,
+        subdivision: 1,
+        targetAccuracy: 75,
+        activePads: ["kick", "hihat"],
+        muteBarDefault: false,
+        tip: "ฝึกจับคู่กด KICK (Spacebar) ช่อง 1, 3 พร้อม HI-HAT (J) ทุกจังหวะ",
+        pattern: {
+          hihat: [1, 1, 1, 1],
+          snare: [0, 0, 0, 0],
+          kick:  [1, 0, 1, 0]
+        }
+      },
+      {
+        day: 5,
+        short: "จังหวะร็อก",
+        title: "Day 5: จังหวะร็อกพื้นฐาน (The First Groove)",
+        bpmDefault: 68,
+        subdivision: 2,
+        targetAccuracy: 70,
+        activePads: ["hihat", "snare", "kick"],
+        muteBarDefault: false,
+        tip: "รวม 3 ชิ้นครบ! HI-HAT ซอย 8 ครั้ง | KICK จังหวะ 1, 3 | SNARE จังหวะ 2, 4",
+        pattern: {
+          hihat: [1, 1, 1, 1, 1, 1, 1, 1],
+          snare: [0, 0, 1, 0, 0, 0, 1, 0],
+          kick:  [1, 0, 0, 0, 1, 0, 0, 0]
+        }
+      },
+      {
+        day: 6,
+        short: "คุมความนิ่ง",
+        title: "Day 6: ปิดเสียงสลับห้อง (Mute Bar Training)",
+        bpmDefault: 76,
+        subdivision: 1,
+        targetAccuracy: 70,
+        activePads: ["kick", "snare"],
+        muteBarDefault: true,
+        tip: "ระบบจะเปิดเสียง 2 ห้อง และปิดเสียง 1 ห้อง ลองคุมจังหวะในใจไม่ให้หลุด!",
+        pattern: {
+          hihat: [0, 0, 0, 0],
+          snare: [0, 1, 0, 1],
+          kick:  [1, 0, 1, 0]
+        }
+      },
+      {
+        day: 7,
+        short: "ร้องตามบีต",
+        title: "Day 7: ฮัมเพลง & ร้องตามจังหวะ (Vocal + Beat)",
+        bpmDefault: 82,
+        subdivision: 1,
+        targetAccuracy: 75,
+        activePads: ["kick", "snare", "hihat"],
+        muteBarDefault: false,
+        tip: "เคาะ KICK (1,3) และ SNARE (2,4) พร้อมนับ 1-2-3-4 หรือฮัมเพลงโปรดไปด้วย",
+        pattern: {
+          hihat: [1, 1, 1, 1],
+          snare: [0, 1, 0, 1],
+          kick:  [1, 0, 1, 0]
+        }
+      }
+    ];
+
+    // =========================================================
+    // 2. Web Audio API Synthesizer (เสียงกลองสังเคราะห์ไม่ดีเลย์)
+    // =========================================================
+    let audioCtx = null;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playMetronomeClick(time, isDownbeat, isSub) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(isDownbeat ? 1100 : (isSub ? 680 : 880), time);
+      gain.gain.setValueAtTime(isDownbeat ? 0.25 : (isSub ? 0.08 : 0.16), time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.04);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(time);
+      osc.stop(time + 0.045);
+    }
+
+    function playDrumSound(pad, time = null) {
+      ensureAudioContext();
+      const t = time ?? audioCtx.currentTime;
+
+      if (pad === "kick") {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(140, t);
+        osc.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+        gain.gain.setValueAtTime(0.75, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.2);
+      } else if (pad === "snare") {
+        // Noise burst
+        const bufferSize = audioCtx.sampleRate * 0.12;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "highpass";
+        filter.frequency.value = 1000;
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.38, t);
+        gain.gain.exponentialRampToValueAtTime(0.01, t + 0.12);
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start(t);
+
+        // Body tone
+        const osc = audioCtx.createOscillator();
+        const oscGain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(190, t);
+        oscGain.gain.setValueAtTime(0.25, t);
+        oscGain.gain.exponentialRampToValueAtTime(0.01, t + 0.08);
+        osc.connect(oscGain);
+        oscGain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.09);
+      } else if (pad === "hihat") {
+        const bufferSize = audioCtx.sampleRate * 0.05;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "highpass";
+        filter.frequency.value = 6500;
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.22, t);
+        gain.gain.exponentialRampToValueAtTime(0.005, t + 0.05);
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start(t);
+      }
+    }
+
+    // =========================================================
+    // 3. State & Lookahead Scheduler
+    // =========================================================
+    const JUDGEMENT = {
+      PERFECT: 45, // ±45 ms
+      GOOD: 95,    // ±95 ms
+      MISS: 150    // ±150 ms
+    };
+
+    const STORAGE_KEY = "mos_drum_7days_progress_v1";
+    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    let currentDay = 1;
+    let bpm = LESSONS[0].bpmDefault;
+    let metronomeOn = true;
+    let muteBarMode = false;
+    let offsetMs = Number(progress._offsetMs || 0);
+
+    let isPlaying = false;
+    let timerId = null;
+    let currentStep = 0;
+    let barCount = 0;
+    let nextNoteTime = 0;
+
+    // เก็บคิวบีตเป้าหมายสำหรับคำนวณความแม่นยำ ms
+    let scheduledTargets = [];
+    let stats = { hits: 0, total: 0, sumAbsMs: 0, countMs: 0 };
+
+    function getLesson() {
+      return LESSONS.find(l => l.day === currentDay);
+    }
+
+    function saveProgress() {
+      progress._offsetMs = offsetMs;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
+
+    function scheduleNote(step, time, barIdx) {
+      const lesson = getLesson();
+      const totalSteps = 4 * lesson.subdivision;
+      const isDownbeat = step === 0;
+      const isSub = lesson.subdivision === 2 && step % 2 === 1;
+      const isMutedBar = muteBarMode && (barIdx % 3 === 2);
+
+      // เล่นเสียง Metronome
+      if (metronomeOn && !isMutedBar) {
+        playMetronomeClick(time, isDownbeat, isSub);
+      }
+
+      // บันทึกเป้าหมายที่ต้องตีใน Step นี้
+      ["hihat", "snare", "kick"].forEach(pad => {
+        if (lesson.pattern[pad] && lesson.pattern[pad][step] === 1) {
+          scheduledTargets.push({
+            pad,
+            time,
+            isHit: false
+          });
+        }
+      });
+
+      // ล้างเป้าหมายเก่าที่ผ่านไปแล้วเกิน 2 วินาที
+      const now = audioCtx.currentTime;
+      while (scheduledTargets.length > 0 && scheduledTargets[0].time < now - 2.0) {
+        const old = scheduledTargets.shift();
+        if (!old.isHit) {
+          // นับเป็น Miss ที่กดไม่ทัน (optional: อัปเดตเฉพาะตอนมีจังหวะ)
+          stats.total++;
+          updateStatsUI();
+        }
+      }
+
+      // อัปเดตไฟ Visual Beat ให้ตรงเวลาที่เสียงออก
+      const delayMs = Math.max(0, (time - audioCtx.currentTime) * 1000);
+      setTimeout(() => {
+        if (!isPlaying) return;
+        highlightBeatCell(step, isMutedBar);
+      }, delayMs);
+    }
+
+    function scheduler() {
+      const lesson = getLesson();
+      const lookahead = 0.1; // 100ms
+      const secondsPerBeat = 60.0 / bpm;
+      const stepDuration = secondsPerBeat / lesson.subdivision;
+      const totalSteps = 4 * lesson.subdivision;
+
+      while (nextNoteTime < audioCtx.currentTime + lookahead) {
+        scheduleNote(currentStep, nextNoteTime, barCount);
+        nextNoteTime += stepDuration;
+        currentStep++;
+        if (currentStep >= totalSteps) {
+          currentStep = 0;
+          barCount++;
+        }
+      }
+    }
+
+    function startPractice() {
+      ensureAudioContext();
+      if (isPlaying) {
+        stopPractice();
+        return;
+      }
+
+      stats = { hits: 0, total: 0, sumAbsMs: 0, countMs: 0 };
+      scheduledTargets = [];
+      currentStep = 0;
+      barCount = 0;
+      nextNoteTime = audioCtx.currentTime + 0.12;
+      isPlaying = true;
+
+      document.getElementById("playBtn").textContent = "■ หยุดฝึก";
+      document.getElementById("playBtn").classList.add("running");
+      setJudgeUI("เริ่มนับจังหวะ...", "เคาะให้ตรงกับไฟที่วิ่งผ่านช่อง", "var(--blue-main)");
+      updateStatsUI();
+
+      timerId = setInterval(scheduler, 25);
+    }
+
+    function stopPractice() {
+      isPlaying = false;
+      clearInterval(timerId);
+      timerId = null;
+
+      document.getElementById("playBtn").textContent = "▶ เริ่มฝึก";
+      document.getElementById("playBtn").classList.remove("running");
+      document.querySelectorAll(".beat-cell").forEach(el => el.classList.remove("active"));
+
+      // ตรวจว่าผ่านด่านไหมเมื่อหยุดฝึก
+      const lesson = getLesson();
+      const accuracy = stats.total > 0 ? Math.round((stats.hits / stats.total) * 100) : 0;
+      if (stats.total >= 4) {
+        const key = `day_${lesson.day}`;
+        const prev = progress[key] || { bestScore: 0, completed: false };
+        if (accuracy > prev.bestScore) prev.bestScore = accuracy;
+        if (accuracy >= lesson.targetAccuracy) {
+          prev.completed = true;
+          setJudgeUI(`ผ่านด่าน Day ${lesson.day}!`, `ความแม่นยำ ${accuracy}% (เกณฑ์ ${lesson.targetAccuracy}%)`, "var(--green-main)");
+        } else {
+          setJudgeUI(`สรุปรอบนี้: ${accuracy}%`, `อีกนิดเดียว! เป้าหมายคือ ≥ ${lesson.targetAccuracy}%`, "var(--amber-main)");
+        }
+        progress[key] = prev;
+        saveProgress();
+        renderDayTabs();
+      }
+    }
+
+    // =========================================================
+    // 4. อัลกอริทึมวัดความแม่นยำ (ms) เมื่อกด Pad
+    // =========================================================
+    function handlePadPress(pad) {
+      ensureAudioContext();
+      playDrumSound(pad);
+
+      // แอนิเมชันปุ่มยุบ
+      const padEl = document.getElementById(`pad-${pad}`);
+      if (padEl) {
+        padEl.classList.add("pressed");
+        setTimeout(() => padEl.classList.remove("pressed"), 90);
+      }
+
+      if (!isPlaying) return;
+
+      const tapTime = audioCtx.currentTime;
+      let closest = null;
+      let minAbsDiffMs = Infinity;
+      let signedDiffMs = 0;
+
+      for (const target of scheduledTargets) {
+        if (target.isHit || target.pad !== pad) continue;
+        const diffMs = (tapTime - target.time) * 1000 - offsetMs;
+        const absDiff = Math.abs(diffMs);
+        if (absDiff < minAbsDiffMs) {
+          minAbsDiffMs = absDiff;
+          signedDiffMs = diffMs;
+          closest = target;
+        }
+      }
+
+      if (!closest || minAbsDiffMs > JUDGEMENT.MISS) {
+        setJudgeUI("MISS", "กดนอกจังหวะของชิ้นนี้", "var(--red-main)");
+        return;
+      }
+
+      closest.isHit = true;
+      stats.total++;
+      stats.sumAbsMs += minAbsDiffMs;
+      stats.countMs++;
+
+      const roundedMs = Math.round(signedDiffMs);
+      const timingText = Math.abs(roundedMs) <= 15
+        ? "ตรงเป๊ะ!"
+        : (roundedMs < 0 ? `เร็วไป ${Math.abs(roundedMs)} ms` : `ช้าไป +${roundedMs} ms`);
+
+      if (minAbsDiffMs <= JUDGEMENT.PERFECT) {
+        stats.hits += 1;
+        setJudgeUI("PERFECT", `${timingText} (${pad.toUpperCase()})`, "var(--green-main)");
+      } else if (minAbsDiffMs <= JUDGEMENT.GOOD) {
+        stats.hits += 0.8;
+        setJudgeUI("GOOD", `${timingText} (${pad.toUpperCase()})`, "var(--blue-main)");
+      } else {
+        setJudgeUI("MISS", `${timingText} (${pad.toUpperCase()})`, "var(--red-main)");
+      }
+
+      updateStatsUI();
+    }
+
+    // =========================================================
+    // 5. UI Rendering
+    // =========================================================
+    function setJudgeUI(grade, detail, color) {
+      const g = document.getElementById("judgeGrade");
+      const d = document.getElementById("judgeDetail");
+      g.textContent = grade;
+      g.style.color = color;
+      d.textContent = detail;
+    }
+
+    function updateStatsUI() {
+      const acc = stats.total > 0 ? Math.min(100, Math.round((stats.hits / stats.total) * 100)) : 0;
+      const avgMs = stats.countMs > 0 ? `${Math.round(stats.sumAbsMs / stats.countMs)} ms` : "--";
+      document.getElementById("statAccuracy").textContent = `${acc}%`;
+      document.getElementById("statHits").textContent = `${Math.round(stats.hits)}/${stats.total}`;
+      document.getElementById("statAvgMs").textContent = avgMs;
+    }
+
+    function renderDayTabs() {
+      const container = document.getElementById("dayTabs");
+      container.innerHTML = "";
+      LESSONS.forEach(lesson => {
+        const key = `day_${lesson.day}`;
+        const info = progress[key] || {};
+        const btn = document.createElement("button");
+        btn.className = "day-btn" +
+          (lesson.day === currentDay ? " active" : "") +
+          (info.completed ? " completed" : "");
+        btn.innerHTML = `Day ${lesson.day}<span>${info.completed ? "✓ ผ่านแล้ว" : lesson.short}</span>`;
+        btn.addEventListener("click", () => selectDay(lesson.day));
+        container.appendChild(btn);
+      });
+    }
+
+    function renderLesson() {
+      const lesson = getLesson();
+      const key = `day_${lesson.day}`;
+      const info = progress[key] || {};
+
+      document.getElementById("lessonTitle").textContent = lesson.title;
+      document.getElementById("lessonTip").textContent = lesson.tip;
+      document.getElementById("lessonStatus").textContent = info.bestScore
+        ? `สูงสุด ${info.bestScore}% (เป้า ${lesson.targetAccuracy}%)`
+        : `เป้าหมาย ≥ ${lesson.targetAccuracy}%`;
+
+      document.getElementById("bpmValue").textContent = bpm;
+      document.getElementById("offsetValue").textContent = `${offsetMs} ms`;
+
+      // Highlight active pads
+      ["hihat", "snare", "kick"].forEach(pad => {
+        const el = document.getElementById(`pad-${pad}`);
+        if (lesson.activePads.includes(pad)) {
+          el.classList.remove("inactive");
+        } else {
+          el.classList.add("inactive");
+        }
+      });
+
+      // Render beat grid
+      const grid = document.getElementById("beatGrid");
+      const totalSteps = 4 * lesson.subdivision;
+      grid.className = `beat-row steps-${totalSteps}`;
+      grid.innerHTML = "";
+
+      const labels = lesson.subdivision === 1
+        ? ["1", "2", "3", "4"]
+        : ["1", "&", "2", "&", "3", "&", "4", "&"];
+
+      for (let i = 0; i < totalSteps; i++) {
+        const cell = document.createElement("div");
+        cell.className = "beat-cell";
+        cell.id = `beat-cell-${i}`;
+
+        let dotsHtml = "";
+        if (lesson.pattern.hihat[i]) dotsHtml += `<span class="dot hihat"></span>`;
+        if (lesson.pattern.snare[i]) dotsHtml += `<span class="dot snare"></span>`;
+        if (lesson.pattern.kick[i])  dotsHtml += `<span class="dot kick"></span>`;
+
+        cell.innerHTML = `<div class="beat-label">${labels[i]}</div><div class="dot-group">${dotsHtml}</div>`;
+        grid.appendChild(cell);
+      }
+
+      // Mute bar button sync
+      const muteBtn = document.getElementById("muteBarToggle");
+      muteBtn.textContent = `ปิดเสียงสลับห้อง: ${muteBarMode ? "เปิด" : "ปิด"}`;
+      muteBtn.classList.toggle("on", muteBarMode);
+    }
+
+    function highlightBeatCell(step, isMutedBar) {
+      document.querySelectorAll(".beat-cell").forEach(el => {
+        el.classList.remove("active");
+        el.classList.toggle("mute-bar", isMutedBar);
+      });
+      const current = document.getElementById(`beat-cell-${step}`);
+      if (current) current.classList.add("active");
+    }
+
+    function selectDay(day) {
+      if (isPlaying) stopPractice();
+      currentDay = day;
+      const lesson = getLesson();
+      bpm = lesson.bpmDefault;
+      muteBarMode = lesson.muteBarDefault;
+      stats = { hits: 0, total: 0, sumAbsMs: 0, countMs: 0 };
+      updateStatsUI();
+      setJudgeUI("พร้อมฝึก", "กด \"เริ่มฝึก\" แล้วเคาะตามจังหวะที่กำหนด", "var(--text-muted)");
+      renderDayTabs();
+      renderLesson();
+    }
+
+    // =========================================================
+    // 6. Event Listeners (Pointerdown สำหรับมือถือ + Keyboard สำหรับ PC)
+    // =========================================================
+    document.getElementById("playBtn").addEventListener("click", startPractice);
+
+    document.getElementById("bpmMinus").addEventListener("click", () => {
+      bpm = Math.max(40, bpm - 5);
+      document.getElementById("bpmValue").textContent = bpm;
+    });
+
+    document.getElementById("bpmPlus").addEventListener("click", () => {
+      bpm = Math.min(180, bpm + 5);
+      document.getElementById("bpmValue").textContent = bpm;
+    });
+
+    document.getElementById("metroToggle").addEventListener("click", (e) => {
+      metronomeOn = !metronomeOn;
+      e.currentTarget.textContent = `เสียงติ๊ก: ${metronomeOn ? "เปิด" : "ปิด"}`;
+      e.currentTarget.classList.toggle("on", metronomeOn);
+    });
+
+    document.getElementById("muteBarToggle").addEventListener("click", (e) => {
+      muteBarMode = !muteBarMode;
+      e.currentTarget.textContent = `ปิดเสียงสลับห้อง: ${muteBarMode ? "เปิด" : "ปิด"}`;
+      e.currentTarget.classList.toggle("on", muteBarMode);
+    });
+
+    document.getElementById("offsetMinus").addEventListener("click", () => {
+      offsetMs = Math.max(-150, offsetMs - 5);
+      document.getElementById("offsetValue").textContent = `${offsetMs} ms`;
+      saveProgress();
+    });
+
+    document.getElementById("offsetPlus").addEventListener("click", () => {
+      offsetMs = Math.min(150, offsetMs + 5);
+      document.getElementById("offsetValue").textContent = `${offsetMs} ms`;
+      saveProgress();
+    });
+
+    // Touch / Mouse with pointerdown (no click delay)
+    document.querySelectorAll(".drum-pad").forEach(btn => {
+      btn.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        handlePadPress(btn.dataset.pad);
+      });
+    });
+
+    // Keyboard Support (PC)
+    window.addEventListener("keydown", (e) => {
+      if (e.repeat) return;
+      const key = e.code;
+      if (key === "KeyJ") {
+        handlePadPress("hihat");
+      } else if (key === "KeyF") {
+        handlePadPress("snare");
+      } else if (key === "Space") {
+        e.preventDefault();
+        handlePadPress("kick");
+      }
+    });
+
+    // Init
+    renderDayTabs();
+    renderLesson();
+  </script>
+</body>
+</html>
